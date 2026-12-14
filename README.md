@@ -8,8 +8,9 @@ macOS only. Tested with Local 10.2.0.
 
 1. `brew install mkcert` (if you use Firefox, also `brew install nss`).
 2. `mkcert -install`. Asks for your password and marks the CA as trusted in your keychain.
-3. Local: Add-ons > Installed > Install from disk, pick `local-mkcert-1.0.0.tgz`.
-4. Click Enable & relaunch on "mkcert SSL".
+3. Download `local-mkcert-x.y.z.tgz` from [Releases](https://github.com/YvetteNikolov/local-mkcert/releases).
+4. Local: Add-ons > Installed > Install from disk, pick the downloaded `.tgz`.
+5. Click Enable & relaunch on "mkcert SSL".
 
 ## Usage
 
