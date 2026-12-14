@@ -1,31 +1,31 @@
-# mkcert SSL voor Local
+# mkcert SSL for Local
 
-Local maakt per site een los self-signed certificaat dat je per site moet vertrouwen. Deze add-on ondertekent bij elke site-start het certificaat met je eigen mkcert CA. Die CA vertrouw je één keer, daarna is elke site vertrouwd.
+Local creates a separate self-signed certificate per site, which you have to trust per site. This add-on signs the certificate with your own mkcert CA on every site start. You trust that CA once, after which every site is trusted.
 
-Alleen macOS. Getest met Local 10.2.0.
+macOS only. Tested with Local 10.2.0.
 
-## Installeren
+## Install
 
-1. `brew install mkcert` (gebruik je Firefox, dan ook `brew install nss`).
-2. `mkcert -install`. Vraagt je wachtwoord en zet de CA als vertrouwd in je keychain.
-3. Local: Add-ons > Installed > Install from disk, kies `local-mkcert-1.0.0.tgz`.
-4. Klik bij "mkcert SSL" op Enable & relaunch.
+1. `brew install mkcert` (if you use Firefox, also `brew install nss`).
+2. `mkcert -install`. Asks for your password and marks the CA as trusted in your keychain.
+3. Local: Add-ons > Installed > Install from disk, pick `local-mkcert-1.0.0.tgz`.
+4. Click Enable & relaunch on "mkcert SSL".
 
-## Gebruiken
+## Usage
 
-- Bestaande sites: één keer starten (of stoppen en starten als ze al draaien). Het certificaat wordt dan vervangen.
-- Nieuwe sites: gaat vanzelf.
-- Certificaten gelden ruim twee jaar en worden vanaf 30 dagen voor de vervaldatum vernieuwd bij de volgende start.
-- Elk certificaat dekt `<domein>` en `*.<domein>`, dus ook subdomeinen van een multisite.
+- Existing sites: start once (or stop and start if already running). The certificate is then replaced.
+- New sites: works automatically.
+- Certificates are valid for just over two years and are renewed on the next start from 30 days before expiry.
+- Each certificate covers `<domain>` and `*.<domain>`, so multisite subdomains too.
 
-## Goed om te weten
+## Good to know
 
-- Local toont de site in het SSL-blok nog als niet vertrouwd. Negeren, niet op Trust klikken.
-- Zie je in een open tabblad nog een waarschuwing, herlaad de tab of herstart je browser.
-- Melding "No trusted certificate for ...": mkcert is niet gevonden. Doe stap 1 en 2.
-- PHP en Node lezen de keychain niet. Voor Node: `export NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem"`.
-- Deel `rootCA-key.pem` (in `mkcert -CAROOT`) met niemand. Wie die sleutel heeft, kan certificaten maken die jouw Mac vertrouwt.
+- Local still shows the site as untrusted in the SSL block. Ignore it, don't click Trust.
+- Still seeing a warning in an open tab? Reload the tab or restart your browser.
+- Notice "No trusted certificate for ...": mkcert was not found. Do steps 1 and 2.
+- PHP and Node don't read the keychain. For Node: `export NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem"`.
+- Never share `rootCA-key.pem` (in `mkcert -CAROOT`). Anyone with that key can create certificates your Mac trusts.
 
-## Verwijderen
+## Uninstall
 
-Zet de add-on uit in Local. Bestaande certificaten blijven werken. `mkcert -uninstall` haalt de CA uit je keychain.
+Disable the add-on in Local. Existing certificates keep working. `mkcert -uninstall` removes the CA from your keychain.
