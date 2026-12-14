@@ -1,6 +1,6 @@
 # mkcert SSL for Local
 
-Local creates a separate self-signed certificate per site, which you have to trust per site. This add-on signs the certificate with your own mkcert CA on every site start. You trust that CA once, after which every site is trusted.
+Signs every Local site's certificate with your mkcert CA, so you trust it once instead of per site.
 
 macOS only. Tested with Local 10.2.0.
 
@@ -14,18 +14,14 @@ macOS only. Tested with Local 10.2.0.
 
 ## Usage
 
-- Existing sites: start once (or stop and start if already running). The certificate is then replaced.
-- New sites: works automatically.
-- Certificates are valid for just over two years and are renewed on the next start from 30 days before expiry.
-- Each certificate covers `<domain>` and `*.<domain>`, so multisite subdomains too.
+Start a site, or restart it if it's already running. The certificate covers `<domain>` and `*.<domain>` (multisite subdomains) and is renewed on start once it has less than 30 days left.
 
 ## Good to know
 
-- Local still shows the site as untrusted in the SSL block. Ignore it, don't click Trust.
-- Still seeing a warning in an open tab? Reload the tab or restart your browser.
-- Notice "No trusted certificate for ...": mkcert was not found. Do steps 1 and 2.
-- PHP and Node don't read the keychain. For Node: `export NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem"`.
-- Never share `rootCA-key.pem` (in `mkcert -CAROOT`). Anyone with that key can create certificates your Mac trusts.
+- Local's SSL panel still says the site isn't trusted. Ignore it, and don't click Trust.
+- A "No trusted certificate for ..." notice usually means mkcert isn't installed. Do steps 1 and 2.
+- Node doesn't read the keychain: `export NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem"`.
+- Never share `rootCA-key.pem` from `mkcert -CAROOT`. Anyone with it can make certificates your Mac trusts.
 
 ## Uninstall
 
