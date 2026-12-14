@@ -1,0 +1,31 @@
+{
+	"name": "local-mkcert",
+	"productName": "mkcert SSL",
+	"version": "1.0.0",
+	"author": "Yvette Nikolov",
+	"license": "MIT",
+	"homepage": "https://github.com/FiloSottile/mkcert",
+	"description": "Trusted HTTPS for every Local site. Signs each site's certificate with your own mkcert CA when the site starts, covering the domain and its subdomains, and renews it before it expires. No more clicking Trust per site. Requires mkcert: brew install mkcert && mkcert -install.",
+	"keywords": [
+		"local-addon",
+		"ssl",
+		"https",
+		"certificate",
+		"mkcert"
+	],
+	"slug": "local-mkcert",
+	"icon": "icon.png",
+	"bgColor": "#d9f2e3",
+	"main": "main.js",
+	"os": [
+		"darwin"
+	],
+	"files": [
+		"main.js",
+		"icon.png"
+	],
+	"scripts": {
+		"test": "node test.js",
+		"dist": "npm pack"
+	}
+}
